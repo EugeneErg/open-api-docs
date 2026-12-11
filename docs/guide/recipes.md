@@ -160,6 +160,41 @@ $files = (new Builder(...[
 
 A reference that was `#/components/schemas/Pet` becomes `components.json#/components/schemas/Pet`.
 
+## A file per schema
+
+`redocly split` keeps every component in a file of its own. The same layout from objects: pass each schema beside the document, under the name of its file.
+
+```php
+$openapi = Reader::read('{"openapi": "3.1.0", "info": {"title": "Pets", "version": "1"},
+    "paths": {"/pets": {"get": {"responses": {"200": {"description": "Pets", "content":
+        {"application/json": {"schema": {"$ref": "#/components/schemas/Pet"}}}}}}}},
+    "components": {"schemas": {"Pet": {"type": "object", "properties": {"tag": {"$ref": "#/components/schemas/Tag"}}},
+        "Tag": {"type": "string"}}}}');
+
+$files = ['openapi.json' => $openapi];
+
+foreach ($openapi->components->schemas->items as $name => $schema) {
+    $files['components/schemas/' . $name . '.json'] = $schema;
+}
+
+$written = (new Builder(...$files))->encode();
+
+echo $written['components/schemas/Pet.json'];
+```
+
+```json
+{
+    "type": "object",
+    "properties": {
+        "tag": {
+            "$ref": "Tag.json"
+        }
+    }
+}
+```
+
+The declarations stay in `components` as references to the files, and `Reader::readDescription()` reads the layout back. To go the other way — one self-contained document from a split description — read it with `Reader::readAll()` and write what it returns.
+
 ## Merge two documents
 
 Each map's `items` is a plain array, so documents are merged with `+` and `fromArray()`:

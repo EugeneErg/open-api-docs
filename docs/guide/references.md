@@ -83,6 +83,52 @@ paths:
 
 Documents that refer to each other have to be of the same version: a 3.0 document pointing into a 3.1 one would read 3.1 schemas as 3.0. The build refuses that and names both files. One `Builder` may still hold a 3.0 and a 3.1 document side by side as long as they do not refer to each other.
 
+## A file per object
+
+A description may also keep single objects in files of their own — a schema, a path item, a response — the way `redocly split` lays it out. Pass such an object beside the documents, under its file name:
+
+```php
+$users = new Paths\Path(get: new Paths\Operation(
+    responses: new Responses(x200: new Responses\Response(
+        description: 'The users.',
+        content: RequestBodies\Contents::fromArray([
+            'application/json' => new RequestBodies\Content(schema: new Schemas\Array\Schema(items: $user)),
+        ]),
+    )),
+    id: 'listUsers',
+));
+
+$files = (new Builder(...[
+    'openapi.yaml' => new Openapi(
+        info: $info,
+        components: new Components(schemas: new Schemas\Untyped\Schemas(User: $user)),
+        paths: new Paths(...['/users' => $users]),
+    ),
+    'schemas/User.yaml' => $user,
+    'paths/users.yaml' => $users,
+]))->encode(encoder: new YamlEncoder());
+
+echo $files['paths/users.yaml'];
+```
+
+```yaml
+get:
+  responses:
+    "200":
+      description: The users.
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: "../schemas/User.yaml"
+  operationId: listUsers
+```
+
+Every use of the object becomes a reference to its file, relative to the file it stands in: in `openapi.yaml` the path is `$ref: paths/users.yaml` and the declaration of `User` is `$ref: schemas/User.yaml`; a schema that refers to itself is `$ref: "#"`; an operation without an id is reached by `operationRef: paths/users.yaml#/get`.
+
+Such a file has no `openapi` field and so no version of its own: it is written in the version of the document that refers to it, and documents of different versions cannot share it. One object passed as two files is kept in the first, and the second becomes a reference to it. `Reader::readDescription()` reads such a description back — see [Reading documents](./reading#a-file-per-object).
+
 ## A reference with a description of its own
 
 When a use has to say something different from the component, wrap it in `Reference`. In 3.1 a reference may carry its own `summary` and `description`:
