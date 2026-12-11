@@ -1,15 +1,18 @@
 # Parameters
 
-Every location has a namespace and a class of its own, because the locations allow different things: a path parameter is always required and has no `allowEmptyValue`; only a query parameter has `allowReserved`; each location has its own set of `style`s.
+Every location has a namespace and a class of its own, because the locations allow different things: a path parameter is always required and has no `allowEmptyValue`; a header parameter has no `allowReserved`; each location has its own set of `style`s.
 
 | Location | List | Parameter | `style` |
 |---|---|---|---|
 | path | `Parameters\Path\Paths` | `Parameters\Path\SchemaParameter` | `Path\Style`: `simple`, `label`, `matrix` |
 | query | `Parameters\Query\Queries` | `Parameters\Query\SchemaParameter` | `Query\Style`: `form`, `spaceDelimited`, `pipeDelimited`, `deepObject` |
 | header | `Parameters\Header\Headers` | `Parameters\Header\SchemaParameter` | always `simple` |
-| cookie | `Parameters\Cookie\Cookies` | `Parameters\Cookie\SchemaParameter` | always `form` |
+| cookie | `Parameters\Cookie\Cookies` | `Parameters\Cookie\SchemaParameter` | `Cookie\Style`: `form`, `cookie` (3.2) |
+| querystring (3.2) | `Parameters\Querystring\Querystrings` | `Parameters\ContentParameter` only | none: the whole query string is one value |
 
-The four lists meet in `Parameters\Parameters`, which an operation or a whole path takes:
+`allowReserved` is a query parameter's own until 3.1; 3.2 gives it to path parameters and form-style cookies too. The querystring location is described in [OpenAPI 3.2](./oas-32#the-query-string-as-a-whole).
+
+The lists meet in `Parameters\Parameters`, which an operation or a whole path takes:
 
 ```php
 $operation = new Paths\Operation(

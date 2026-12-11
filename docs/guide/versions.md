@@ -1,4 +1,4 @@
-# 3.0 and 3.1
+# Versions
 
 The version is an argument of the document, and `3.0.3` is the default:
 
@@ -6,7 +6,9 @@ The version is an argument of the document, and `3.0.3` is the default:
 $openapi = new Openapi(info: $info, version: Version::V310);
 ```
 
-`Version` has a case for every published version of the two lines: `V300` to `V304`, `V310`, `V311`.
+`Version` has a case for every published version: `V300` to `V304`, `V310` to `V312`, `V320` and `V321`. A patch version names no feature set — the specification says tooling "SHOULD NOT" consider it — so documents of `3.1.0` and `3.1.1`, or of `3.2.0` and `3.2.1`, refer to each other freely.
+
+This page is about 3.0 and 3.1, which write the same schemas differently. 3.2 writes its schemas as 3.1 does and adds fields around them: see [OpenAPI 3.2](./oas-32).
 
 ## What changes in the output
 
@@ -59,4 +61,4 @@ openapi.json/paths/~1users/get/responses/200/content/application~1json/schema: A
 
 `Openapi` is a readonly object, so converting is building a new one from the parts of the old — the [recipe](./recipes#upgrade-a-document-from-3-0-to-3-1) reads a 3.0 document and writes it as 3.1.
 
-OpenAPI 3.2 is not supported yet.
+The same works from 3.1 to 3.2 — set `version: Version::V320` — since 3.2 changes no schema.

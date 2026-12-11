@@ -5,7 +5,7 @@ export const groups = [
   {
     title: 'Core',
     packages: [
-      { slug: 'open-api', repo: 'OpenApi', name: 'eugene-erg/open-api', summary: 'OpenAPI 3.0 and 3.1 documents as PHP objects: built with automatic $refs, written as JSON or YAML, read back.' },
+      { slug: 'open-api', repo: 'OpenApi', name: 'eugene-erg/open-api', summary: 'OpenAPI 3.0, 3.1 and 3.2 documents as PHP objects: built with automatic $refs, written as JSON or YAML, read back.' },
     ],
   },
   {

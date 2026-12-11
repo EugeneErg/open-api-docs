@@ -129,5 +129,5 @@ $builder->encode(verbose: true);
 
 - [Schemas](./schemas) — the typed schema classes and how their names read.
 - [Paths and operations](./paths) and [Parameters](./parameters).
-- [3.0 and 3.1](./versions) — `version: Version::V310` and what changes.
+- [Versions](./versions) — `version: Version::V310` and what changes, and [OpenAPI 3.2](./oas-32).
 - [Reading documents](./reading) — the way back, from JSON or YAML to objects.
