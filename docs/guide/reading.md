@@ -44,6 +44,58 @@ $documents = Reader::readAll([
 ]);
 ```
 
+## A file per object
+
+A description split into files of one object each — as `redocly split` writes it — is read the same way. `readDescription()` gives every file: the documents as `Openapi`, the other files as the objects they hold, ready to go back into `Builder`:
+
+```php
+$files = Reader::readDescription([
+    'openapi.json' => '{"openapi":"3.1.0","info":{"title":"Pets","version":"1.0.0"},'
+        . '"paths":{"/pets":{"$ref":"paths/pets.json"}}}',
+    'paths/pets.json' => '{"get":{"operationId":"listPets","responses":{"200":{"description":"Pets.",'
+        . '"content":{"application/json":{"schema":{"$ref":"../schemas/Pet.json"}}}}}}}',
+    'schemas/Pet.json' => '{"type":"object","properties":{"name":{"type":"string"}}}',
+]);
+
+foreach ($files as $name => $object) {
+    echo $name, ': ', $object::class, "\n";
+}
+```
+
+```text
+openapi.json: EugeneErg\OpenApi\Openapi
+paths/pets.json: EugeneErg\OpenApi\Paths\Path
+schemas/Pet.json: EugeneErg\OpenApi\Components\Schemas\Object\Schema
+```
+
+A file without the `openapi` field is read as what the place that refers to it expects — a schema, a response, a path item — and in the version of the document that does. References are resolved relative to the file they stand in, as RFC 3986 resolves any. A file nothing refers to is read by its directory (`components/schemas/`, `components/responses/` and so on — `redocly split` leaves unused components so); elsewhere that is an error, and so is a file one place takes for a schema and another for a response.
+
+`new Builder(...$files)` writes the same layout back. `readAll()` keeps only the documents: the objects of the other files live on inside them, so writing those back bundles the description into self-contained documents:
+
+```php
+$documents = Reader::readAll([
+    'openapi.json' => '{"openapi":"3.1.0","info":{"title":"Pets","version":"1.0.0"},'
+        . '"paths":{"/pets":{"$ref":"paths/pets.json"}}}',
+    'paths/pets.json' => '{"get":{"operationId":"listPets","responses":{"200":{"description":"Pets."}}}}',
+]);
+
+echo (new Builder(...$documents))->encode(encoder: new YamlEncoder())['openapi.json'];
+```
+
+```yaml
+openapi: 3.1.0
+info:
+  title: Pets
+  version: 1.0.0
+paths:
+  /pets:
+    get:
+      responses:
+        "200":
+          description: Pets.
+      operationId: listPets
+```
+
 ## YAML
 
 JSON is parsed by `ext-json`. For YAML pass a `YamlDecoder`, which needs `ext-yaml`:

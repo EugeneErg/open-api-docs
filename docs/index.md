@@ -24,7 +24,7 @@ features:
   - title: Invalid documents do not build
     details: A path template without its parameter, inverted bounds, a discriminator without oneOf — refused with the place in the document, as a JSON pointer.
   - title: Several files
-    details: Hand the builder components.yaml and paths.yaml at once, and the references between them carry the file name by themselves.
+    details: Hand the builder components.yaml and paths.yaml at once, or a schema per file as redocly split lays it out — the references between the files are written, and read back, by themselves.
   - title: Reading back
     details: Reader turns a JSON or YAML document into the same objects — one reference, one instance — so a document can be changed and written back. Unknown fields are named, not lost in silence.
   - title: No dependencies
