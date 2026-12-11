@@ -100,7 +100,7 @@ $schemes = new SecuritySchemes(
 
 `HttpSecurityScheme` takes any IANA HTTP authentication scheme except `basic` and `bearer`, which have classes of their own. `MutualTlsSecurityScheme` is 3.1 only.
 
-The oauth2 flows are combined through the named constructors of `Oauth2Security\Flows` — `createImplicit()`, `createPassword()`, `createClientCredentials()`, `createAuthorizationCode()` — each taking its own flow first and the later ones as optional arguments, so a scheme always has at least one flow.
+The oauth2 flows are combined through the named constructors of `Oauth2Security\Flows` — `createImplicit()`, `createPassword()`, `createClientCredentials()`, `createAuthorizationCode()` and, in 3.2, `createDeviceAuthorization()` — each taking its own flow first and the later ones as optional arguments, so a scheme always has at least one flow. The device flow, `oauth2MetadataUrl` and `deprecated` schemes are on the [OpenAPI 3.2](./oas-32#security) page.
 
 ## Scopes without a declaration, and roles
 

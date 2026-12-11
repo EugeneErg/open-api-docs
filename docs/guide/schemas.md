@@ -97,7 +97,7 @@ components:
       additionalProperties: false
 ```
 
-The same object in a 3.1 document prints `exclusiveMinimum: 0` and `type: [string, "null"]` — see [3.0 and 3.1](./versions).
+The same object in a 3.1 document prints `exclusiveMinimum: 0` and `type: [string, "null"]` — see [Versions](./versions).
 
 - **`required` is a flag of the property**, so a required name cannot be misspelt. Names that `properties` does not describe (their shape comes from `additionalProperties`, `patternProperties` or a composition) go into the schema's own `required: new Strings(…)`.
 - **`format`** takes the enum of the known formats — `String\Format`, `Integer\Format`, `Number\Format` — or any string: JSON Schema declares `format` an open annotation.

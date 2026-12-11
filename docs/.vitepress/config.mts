@@ -4,7 +4,7 @@ import { productsFooter, productsNav } from '../../scripts/products.mjs'
 
 export default defineConfig({
   title: 'OpenAPI',
-  description: 'OpenAPI 3.0 and 3.1 documents as PHP objects: automatic $refs, both dialects from the same objects, JSON and YAML, reading back.',
+  description: 'OpenAPI 3.0, 3.1 and 3.2 documents as PHP objects: automatic $refs, every version from the same objects, JSON and YAML, reading back.',
   base: '/open-api-docs/',
   cleanUrls: true,
   lastUpdated: true,
@@ -41,7 +41,8 @@ export default defineConfig({
         {
           text: 'Building and reading',
           items: [
-            { text: '3.0 and 3.1', link: '/guide/versions' },
+            { text: 'Versions', link: '/guide/versions' },
+            { text: 'OpenAPI 3.2', link: '/guide/oas-32' },
             { text: 'Errors', link: '/guide/errors' },
             { text: 'Reading documents', link: '/guide/reading' },
             { text: 'Recipes', link: '/guide/recipes' },

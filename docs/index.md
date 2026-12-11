@@ -19,8 +19,8 @@ hero:
 features:
   - title: No $refs to write
     details: Put a schema into components.schemas and use the same object anywhere else — it is printed as a $ref there. Objects are compared by identity, so ten uses give ten references to one schema.
-  - title: 3.0 and 3.1 from the same objects
-    details: nullable, exclusive bounds, const and the null type are printed in the form each version expects. Version::V310 is the only thing that changes.
+  - title: 3.0, 3.1 and 3.2 from the same objects
+    details: nullable, exclusive bounds, const and the null type are printed in the form each version expects, and the fields of 3.2 — QUERY, querystring, tag trees, streams — are refused in older documents. The version is the only thing that changes.
   - title: Invalid documents do not build
     details: A path template without its parameter, inverted bounds, a discriminator without oneOf — refused with the place in the document, as a JSON pointer.
   - title: Several files

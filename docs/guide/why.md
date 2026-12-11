@@ -33,7 +33,7 @@ $openapi = new Openapi(
 What sets it apart:
 
 - **References are objects.** The same object in two places is one component and a `$ref`. A schema, a response, a parameter, a security scope or a linked operation is referred to by passing it, so a reference cannot point at something that does not exist. See [References](./references).
-- **One set of objects, two dialects.** OpenAPI 3.0 and 3.1 disagree on `nullable`, `exclusiveMinimum`, `const` and the `null` type. The objects stay the same; the version of the document decides how they are printed. See [3.0 and 3.1](./versions).
+- **One set of objects, every version.** OpenAPI 3.0 and 3.1 disagree on `nullable`, `exclusiveMinimum`, `const` and the `null` type. The objects stay the same; the version of the document decides how they are printed, and 3.2 adds its own fields on top. See [Versions](./versions) and [OpenAPI 3.2](./oas-32).
 - **The types say what is allowed.** A path parameter has no `allowEmptyValue` and is always required; an enumeration has no `minLength`; a non-negative bound is `int<0, max>` for PHPStan. What the types cannot say, the constructors check. See [Errors](./errors).
 - **It reads documents too.** `Reader` turns JSON or YAML back into the same objects, keeping shared references shared, so a document from another tool can be edited and written back. See [Reading documents](./reading).
 
@@ -48,5 +48,4 @@ What sets it apart:
 
 - **You want the documentation next to each controller action**, as attributes scanned from the source: zircote/swagger-php does exactly that, or a framework bundle built on it.
 - **You want it inferred from a Laravel application** with no description at all: a route-and-type inspector such as dedoc/scramble.
-- **You need OpenAPI 3.2.** The package writes and reads 3.0.x and 3.1.x.
 - **You validate HTTP requests against a document.** This package builds and reads documents; a PSR-7 validator such as league/openapi-psr7-validator checks traffic against them.

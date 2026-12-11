@@ -16,6 +16,8 @@ use EugeneErg\OpenApi\Components\Responses;
 use EugeneErg\OpenApi\Components\Schemas;
 use EugeneErg\OpenApi\Components\Schemas\Abstract\DeferredSchema;
 use EugeneErg\OpenApi\Components\Schemas\Abstract\Discriminator;
+use EugeneErg\OpenApi\Components\Schemas\Abstract\NodeType;
+use EugeneErg\OpenApi\Components\Schemas\Abstract\Xml;
 use EugeneErg\OpenApi\Components\Schemas\String\Strings;
 use EugeneErg\OpenApi\Components\SecuritySchemes;
 use EugeneErg\OpenApi\Components\SecuritySchemes\Oauth2Security;
