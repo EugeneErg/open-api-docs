@@ -48,4 +48,5 @@ What sets it apart:
 
 - **You want the documentation next to each controller action**, as attributes scanned from the source: zircote/swagger-php does exactly that, or a framework bundle built on it.
 - **You want it inferred from a Laravel application** with no description at all: a route-and-type inspector such as dedoc/scramble.
+- **The project runs on PHP 8.2 or older.** The package needs PHP 8.3+, for typed class constants among other things.
 - **You validate HTTP requests against a document.** This package builds and reads documents; a PSR-7 validator such as league/openapi-psr7-validator checks traffic against them.
